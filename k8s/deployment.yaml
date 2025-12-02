@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ci-cd-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ci-cd-lab
+  template:
+    metadata:
+      labels:
+        app: ci-cd-lab
+    spec:
+      containers:
+      - name: ci-cd-lab
+        image: zoyanav1524/ci-cd-lab:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000
